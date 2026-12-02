@@ -44,7 +44,7 @@ Each node opens two listeners, matching `merod`'s own defaults:
 
 | Listener | Purpose | Base port |
 | --- | --- | --- |
-| libp2p **swarm** | peer-to-peer networking | `2428` (`--base-port`) |
+| libp2p **swarm** | node-to-node networking | `2428` (`--base-port`) |
 | HTTP **server / RPC** | admin API, JSON-RPC, WebSocket, SSE | `2528` (`--base-rpc-port`) |
 
 When you start more than one node, ports are allocated per node starting from
@@ -53,7 +53,7 @@ the base (or auto-detected free ports if you omit the base flags).
 In Docker mode these ports, and the Traefik proxy started by `--auth-service`, are published on `127.0.0.1` only.
 They are published on IPv4 loopback, so a client that resolves `localhost` to `::1` and does not fall back should connect to `127.0.0.1` instead.
 Under the default `proxy` auth mode the admin API authenticates nobody, so anything that can reach the port controls the node.
-To reach nodes from another machine (for example a multi-host P2P setup), opt in with `--bind-host`, ideally together with `--auth-mode embedded`.
+To reach nodes from another machine (for example a multi-host setup), opt in with `--bind-host`, ideally together with `--auth-mode embedded`.
 It accepts only `127.0.0.1` or `0.0.0.0`, since merobox itself reaches its nodes over IPv4 `localhost`:
 
 ```bash
