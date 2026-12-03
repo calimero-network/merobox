@@ -1,9 +1,9 @@
 ---
 title: merobox
-description: Run real Calimero nodes in Docker and drive them through declarative YAML scenarios — the end-to-end test harness for Calimero.
+description: Legacy. Run pre-1.0 Calimero nodes in Docker and drive them through declarative YAML scenarios. Calimero Core now ships its own development cluster and scenario runner.
 template: splash
 hero:
-  tagline: A Python CLI that boots real Calimero nodes as Docker containers and drives them through declarative YAML workflows — bootstrap nodes, create contexts, invite members, call methods, and assert on the result. The way Calimero's end-to-end flows are tested.
+  tagline: A Python CLI that boots real Calimero nodes as Docker containers and drives them through declarative YAML workflows — bootstrap nodes, create contexts, invite members, call methods, and assert on the result. Built for the pre-1.0 release of Calimero Core.
   actions:
     - text: Read the System Overview
       link: /understand/system-overview/
@@ -15,7 +15,20 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="Legacy tool">
+merobox was the workflow runner for the pre-1.0 release of Calimero Core and is
+no longer maintained. Core no longer uses it. For the current platform:
+
+- run a local development cluster with `meroctl local`
+  ([meroctl reference](https://calimero-network.github.io/core/operate/meroctl/)),
+- test apps with `TestApp` and scenarios
+  ([Testing apps](https://calimero-network.github.io/core/build/testing/)),
+- convert an existing merobox YAML workflow to a core cluster scenario with
+  `scripts/workflow-to-scenario.py`
+  ([Cluster scenarios](https://calimero-network.github.io/core/contribute/testing/#cluster-scenarios)).
+</Aside>
 
 {/* Audience-routed landing — pick your track. */}
 
@@ -38,6 +51,10 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
   </Card>
 </CardGrid>
 
-merobox drives [Calimero Core](https://calimero-network.github.io/core/) nodes.
-For the protocol those nodes implement, see the
-[Calimero Core docs](https://calimero-network.github.io/core/).
+merobox drives `merod` nodes from the pre-1.0 release of
+[Calimero Core](https://github.com/calimero-network/core). Calimero today is a
+confidential computing platform: apps run as sandboxed WebAssembly on `merod`
+nodes inside attested Intel TDX hardware, each app's state is replicated by Raft
+across nodes, keys stay with the customer, and the operator (Calimero included)
+cannot read the data. See the [Calimero docs](https://docs.calimero.network) and
+the [Calimero Core docs](https://calimero-network.github.io/core/).

@@ -41,7 +41,7 @@ subcommands.
   working directory. The default node name prefix is `calimero-node`, the
   default Docker image is `ghcr.io/calimero-network/merod:prerelease` — an alias
   ghcr repoints at each core prerelease, so a run follows core — and the
-  default ports are P2P `2428` and RPC `2528`. Pass `--image` to pin a run to
+  default ports are swarm `2428` and RPC `2528`. Pass `--image` to pin a run to
   a release tag.
 </Aside>
 
@@ -73,7 +73,7 @@ merobox run --auth-service                      # with Traefik + auth stack
 | Flag                       | Default            | Purpose                                                                 |
 | -------------------------- | ------------------ | ----------------------------------------------------------------------- |
 | `--count` / `-c`           | `1`                | Number of nodes to run.                                                 |
-| `--base-port` / `-p`       | auto-detect        | Base P2P (swarm) port.                                                  |
+| `--base-port` / `-p`       | auto-detect        | Base swarm port.                                                        |
 | `--base-rpc-port` / `-r`   | auto-detect        | Base RPC (server) port.                                                 |
 | `--prefix`                 | `calimero-node`    | Node name prefix.                                                       |
 | `--data-dir`               | —                  | Custom data directory (single node only).                              |

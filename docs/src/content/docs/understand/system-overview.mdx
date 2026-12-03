@@ -7,9 +7,17 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
+<Aside type="caution" title="Legacy tool">
+merobox targets the pre-1.0 release of Calimero Core and is no longer
+maintained. Current Calimero Core ships its own development cluster
+(`meroctl local`) and scenario runner; see
+[Testing apps](https://calimero-network.github.io/core/build/testing/) and
+[Cluster scenarios](https://calimero-network.github.io/core/contribute/testing/#cluster-scenarios).
+</Aside>
+
 merobox is a Python CLI that runs [Calimero Core](https://calimero-network.github.io/core/)
-nodes and drives them through declarative YAML scenarios. It is the end-to-end
-test harness for Calimero: it boots real `merod` nodes — as Docker containers or
+nodes and drives them through declarative YAML scenarios. It was the end-to-end
+test harness for the pre-1.0 release of Calimero: it boots real `merod` nodes — as Docker containers or
 native processes — then bootstraps contexts, installs applications, invites
 members, calls methods, and asserts on the results.
 

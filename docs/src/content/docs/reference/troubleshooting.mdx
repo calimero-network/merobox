@@ -17,7 +17,7 @@ Start with the table, then read the section for your symptom.
 | Symptom | Likely cause | First fix |
 | --- | --- | --- |
 | `Cannot connect to the Docker daemon` / `DockerException` | Docker isn't running or the socket isn't accessible | Start Docker, or use binary mode (`--no-docker`). See [Docker not available](#docker-not-available). |
-| `port is already allocated` on start | The P2P/RPC port (default `2428`/`2528`) is in use | Pick other ports with `--base-port`/`--base-rpc-port`, or free them. See [port conflicts](#port-conflicts). |
+| `port is already allocated` on start | The swarm/RPC port (default `2428`/`2528`) is in use | Pick other ports with `--base-port`/`--base-rpc-port`, or free them. See [port conflicts](#port-conflicts). |
 | `Node '<name>' not found` (`NodeResolutionError`) | The node isn't a running container, binary process, registered remote, or URL | Confirm it's running; check the name. See [node not found](#node-not-found). |
 | `merod` not found in binary mode | No `merod` on `PATH` and no `--binary-path` | Pass `--binary-path`, ensure it's executable. See [binary mode](#binary-mode-merod-not-found). |
 | Workflow rejected before running (`StepValidationError` / `ConfigurationError`) | Malformed YAML or a step missing a required field | `merobox bootstrap validate` or `--dry-run`. See [workflow validation](#workflow-validation-fails). |
@@ -56,7 +56,7 @@ merobox run --no-docker --binary-path /path/to/merod
 
 ## Port conflicts
 
-**Symptom.** A node fails to start because its P2P (`2428`) or RPC (`2528`) port
+**Symptom.** A node fails to start because its swarm (`2428`) or RPC (`2528`) port
 is already bound.
 
 **Cause.** Another process — often a leftover node — holds the port.
